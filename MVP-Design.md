@@ -11,13 +11,13 @@ The problem is that maintaining these search strings is prone to lots of error (
 
 ## Design Overview
 
-### Framework
+### Framework (NextJS)
 I chose Next JS to allow me to rapidly develop this app. I like using Typescript and Next JS simplies the navigation logic for me among other simplifications.
 
-### Auth
+### Auth (Firebase)
 I chose Firebase for the auth service because we are using Firebase for the database as well.
 
-### Database
+### Database (Firebase)
 I chose Firebase as the database because I don't need anything too complex.
 
 #### Schemas
@@ -44,5 +44,38 @@ users {
 }
 ```
 
-### Server Hosting
+### Server Hosting (Vercel)
 I'm deploying this app on Vercel because they have a free tier available (Hobby Tier), and it comes wth CI/CD, performance insights, DDoS mitigation and other features out of the box.
+
+## Navigation
+
+### `/home`
+This is where users are directed to if they are not logged in.``
+
+It displays options to:
+- view a dex by username
+- login
+- signup
+
+---
+### `/dex/<username>`
+This is where users are directed to after login or after deciding to view the dex of a user from `/home`.
+
+By default, it displays a grid of all Pokemon available in Pokemon GO ordered by their dex number and represented by a card containing an image of the Pokemon and the Pokemon's name below the image. The image will be silhouetted if the user has not caught this Pokemon yet. For each card, a "lucky" icon will be displayed in the bottom right. The icon will be silhouetted if the user has not obtained a lucky variant of that Pokemon.
+
+The user will see filter options above the grid. Users can choose to:
+- show all Pokemon available in Pokemon GO
+- show only Pokemon that they have obtained a lucky of
+- show only Pokemon that they have _not_ obtained a lucky of
+- search for a pokemon by name
+
+Chosen filter options will display in the url (ex. `/dex/<username>?lucky=true`).
+
+There will be a button in the top right that allows users to generate a search string that represents the current displayed list of Pokemon. This generated search string will be copied to the users clipboard.
+
+There will be a home button in the top left allowing the user to navigate to `/home`.
+
+---
+### `/dex/<username>/pokemon/<pokemon_name>`
+Clicking on a Pokemon card in the dex view will lead here. It displays a modal containing an image and details of the Pokemon. The details include a description of the pokemon, notes about it's evolution(s), and the lucky variant status for the given user. The user can toggle the lucky variant status on or off. After closing the modal by clicking anywhere outside the modal any changes will be reflected in the shown Pokemon list (as well as the database of course).
+ 
