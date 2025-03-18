@@ -59,7 +59,7 @@ It displays options to:
 
 ---
 ### `/dex/<username>`
-
+![example of pogodex dex page](/wiki_images/pogodex_dex_page.png)
 This is where users are directed to after login or after deciding to view the dex of a user from `/home`.
 
 Entering an invalid username will direct users to a 404 page with an error explaining that the username could not be found.
