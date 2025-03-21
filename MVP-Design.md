@@ -1,8 +1,10 @@
 # MVP Design
 
 ## Inspiration
-(TLDR) I want to quickly generate a search string that represents a current list of lucky Pokemon I have obtained in Pokemon GO so my wife can use it to filter her Pokemon that are available for trade.
 
+**TL;DR**: I want to quickly generate a search string that represents a current list of lucky Pokemon I have obtained in Pokemon GO so my wife can use it to filter her Pokemon that are available for trade.
+
+---
 My wife and I both play Pokemon GO daily. One of our goals is to obtain a lucky variant of each Pokemon (where possible). Lucky pokemon are obtained by chance when trading Pokemon; each trade normally has a 5% chance of being lucky. Our strategy is to collect and keep Pokemon that the other one of us does not have a lucky of yet. So if my wife already has a lucky Pikachu, I'm not going to trade her Pikachus anymore. I can just transfer those Pikachus to free up some Pokemon storage.
 
 Pokemon GO does provide a dex that tracks lucky Pokemon, but when it comes to filtering the Pokemon that I have for trade it is not very practical to consult this dex on my wife's phone to determine which Pokemon I can transfer. So I maintain search strings for each of us that represents a current list of lucky Pokemon that we have. After marking recently caught Pokemon as trade, they will show up in this list indicating which Pokemon my wife already has a lucky of. I can safely transfer them.
@@ -101,7 +103,7 @@ Here are a few examples:
 
 The Pokemon list will re-render when the user hits enter.
 
-#### Generating Search String
+#### Generating Search String:
 
 Users will see a `Get Search String` button near the top right. This will generate a list of Pokemon by their dex number as defined by the current filter. If there is any text in the `prefix` text box, it will be prepended to the generated search string. This `prefix` text box is found above the `filter` text box. Here users can input any text they want prepended to their search string. They will want it to match the search syntax used by the Pokemon GO app. This makes it easy for the user to simply copy and paste the search string as is into the Pokemon GO app.
 
@@ -112,6 +114,10 @@ Once the user presses `Get Search String` a modal with the generated search stri
 Generation of the string will happen entirely on the client.
 
 ### Saved Searches Page
+
+![pogodex_saved_searches_page](https://github.com/user-attachments/assets/35af34ad-3867-4f50-a57b-c4ec3f5abbb1)
+
+This is where users are directed when clicking the star icon at the far right of the navigation bar.
 
 ## Assets
 To reduce reliance on external services, all general Pokemon information will be manually entered into Firebase. The images of each Pokemon will be packaged with the app. In the future, a separate service will be used to make sure this list is kept up to date. That service is out of scope for this MVP.
