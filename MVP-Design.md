@@ -94,7 +94,7 @@ Tags available:
 
 These tags can be combined together with a comma (`,`) to represent `OR` or an ampersand (`&`) to represent `AND`. Each tag can also be prepended with an exclamation mark (`!`) to represent `NOT`.
 
-Here are a few examples:
+Here are some examples:
 - `lucky`: show all Pokemon the user has a lucky of
 - `lucky&shiny`: show all Pokemon the user has a lucky _and_ a shiny of
 - `!shiny`: show all Pokemon the user has _no_ shiny of
@@ -113,11 +113,32 @@ Once the user presses `Get Search String` a modal with the generated search stri
 
 Generation of the string will happen entirely on the client.
 
+#### Saving Searches:
+
+Users will see a `plus` button to the right of the `prefix` and `filter` text boxes. Pressing this button will save the search to the user's list of saved searches. The username of the user the dex belongs to, the current text in the `prefix` box, and the current text in the `filter` box will all be saved as properties of this search. Success and error messages will display as appropriate after pressing the button. This allows the user to quickly access common searches from their `saved searches` page.
+
 ### Saved Searches Page
 
-![pogodex_saved_searches_page](https://github.com/user-attachments/assets/35af34ad-3867-4f50-a57b-c4ec3f5abbb1)
+![example pogodex saved searches page](https://github.com/user-attachments/assets/35af34ad-3867-4f50-a57b-c4ec3f5abbb1)
 
-This is where users are directed when clicking the star icon at the far right of the navigation bar.
+This is where users are directed when clicking the star icon at the right of the navigation bar. Users will see a list of their saved searches. Each search shows it's title and a magnifying glass icon on the right. They are ordered by the last time they were updated.
+
+#### Using a Saved Search:
+
+Simply clicking on the magnifying glass of any listed search will direct the user to the dex of the specified user with the `prefix` and `filter` text boxes already filled. From there the user can click on the `Get Search String` to get a search string that includes the current statuses of the target user's Pokemon.
+
+#### Editing a Search:
+
+![example saved search edit form](https://github.com/user-attachments/assets/e746811f-6042-47f7-b8a8-3f1e3fabcb1e)
+
+Clicking on any listed search will bring up an edit form inside a modal allowing the user to update various properties of the search:
+- title (which is initially `untitled`)
+- description (which is initially blank)
+- username
+- prefix text
+- filter text
+
+The user will have options to save the edits (checkmark), execute the search (magnifying glass), or delete the search (trash bin). The user can also forfeit changes by closing the modal with the `X` button on the top right of the modal or by clicking outside the modal.
 
 ## Assets
 To reduce reliance on external services, all general Pokemon information will be manually entered into Firebase. The images of each Pokemon will be packaged with the app. In the future, a separate service will be used to make sure this list is kept up to date. That service is out of scope for this MVP.
