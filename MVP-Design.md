@@ -101,7 +101,7 @@ Here are some examples:
 - `1-151&!lucky`: show which of the first 151 Pokemon the user has _no_ lucky of
 - `kanto&!lucky`: no Pokemon will show because `kanto` is not a recognized tag (yet)
 
-The Pokemon list will re-render when the user hits enter.
+The Pokemon list will re-render and the url query parameters will be updated when the user hits enter.
 
 #### Generating Search String:
 
@@ -115,7 +115,12 @@ Generation of the string will happen entirely on the client.
 
 #### Saving Searches:
 
-Users will see a `plus` button to the right of the `prefix` and `filter` text boxes. Pressing this button will save the search to the user's list of saved searches. The username of the user the dex belongs to, the current text in the `prefix` box, and the current text in the `filter` box will all be saved as properties of this search. Success and error messages will display as appropriate after pressing the button. This allows the user to quickly access common searches from their `saved searches` page.
+Users will see a `plus` button to the right of the `prefix` and `filter` text boxes. This button will save the search to the user's list of saved searches. This allows the user to quickly access common searches from their `saved searches` page. Success and error messages will display as appropriate after pressing the button. 
+
+Properties to be saved with this search:
+- username of the user the dex belongs to
+- current text in the `prefix` box
+- current text in the `filter` box will all be saved as properties of this search. 
 
 ### Saved Searches Page
 
@@ -138,8 +143,12 @@ Clicking on any listed search will bring up an edit form inside a modal allowing
 - prefix text
 - filter text
 
-The user will have options to save the edits (checkmark), execute the search (magnifying glass), or delete the search (trash bin). The user can also forfeit changes by closing the modal with the `X` button on the top right of the modal or by clicking outside the modal.
+The user will have options to save the edits (checkmark), execute the search (magnifying glass), or delete the search (trash bin). The user can also forfeit changes by closing the modal with the `X` button on the top right of the modal or by clicking outside the modal. Saving the search (if there are actual changes) moves the search to the end of the list since they are ordered by update time.
 
-## Assets
-To reduce reliance on external services, all general Pokemon information will be manually entered into Firebase. The images of each Pokemon will be packaged with the app. In the future, a separate service will be used to make sure this list is kept up to date. That service is out of scope for this MVP.
+#### Adding a New Search Via The Saved Searches Page
+
+Clicking on the `plus` button atop of the list of searches will bring up an add form inside a modal allowing the user create a saved search. The user will not be able to execute the search until after it is saved.
+
+## General Pokemon Info
+To reduce reliance on external services, all general non-user specific Pokemon information will be entered into Firebase via a script. In the future, a separate service will be used to make sure this list is kept up to date. That service is out of scope for this MVP.
  
