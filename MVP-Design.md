@@ -11,8 +11,8 @@ The problem is that maintaining these search strings is prone to error (I've mad
 
 ## Design Overview
 
-### Framework (NextJS)
-I chose Next JS to allow me to rapidly develop this app. Plus I like using Typescript and Next JS simplifies the navigation logic for me among other simplifications.
+### Framework (Next.js)
+I chose Next.js to allow me to rapidly develop this app. Plus I like using Typescript and Next JS simplifies the navigation logic for me among other simplifications.
 
 ### Auth (Firebase)
 I chose Firebase for the auth service because we are using Firebase for the database as well.
@@ -25,7 +25,6 @@ I chose Firebase as the database because I don't need anything too complex.
 pokemon {
     dex_number number
     name string
-    description string
 }
 ```
 ```
@@ -33,8 +32,19 @@ dexEntries {
     id string
     user_id string
     dex_number number
-    caught boolean
     lucky boolean
+}
+```
+```
+searches {
+    id string
+    user_id string
+    title string
+    description string
+    username string // can belong to any user
+    prefix string
+    filter string
+    updated_at number
 }
 ```
 ```
@@ -45,61 +55,63 @@ users {
 ```
 
 ### Server Hosting (Vercel)
-I'm deploying this app on Vercel because they have a free tier available (Hobby Tier), and it comes wth CI/CD, performance insights, DDoS mitigation and other features out of the box.
+I'm deploying this app on Vercel because they have a free tier available (Hobby Tier), and it comes wth CI/CD, performance insights, DDoS mitigation and other features out of the box. Also, Vercel build Next.js, so it fits naturally.
 
-## Navigation
+## Pages
 
-### `/home`
-This is where users are directed to if they are not logged in.``
+### Login Page
 
-It displays options to:
-- view a dex by username
-- login
-- signup
+![pogodexlogin page](https://github.com/user-attachments/assets/52d7b28c-cd2b-40ec-b76c-1d02783436fa)
+
+This is where users are directed if they are not logged in. They can login with a email and password or choose to create an account.
+I haven't looked too far into Firebase auth, but I think it will provide it's own page for login and signup. If not, I'll build a simple one like the picture above.
 
 ---
-### `/dex/<username>`
-![example of pogodex dex page](/wiki_images/pogodex_dex_page.png)
-This is where users are directed to after login or after deciding to view the dex of a user from `/home`.
+### Dex Page
+
+![pogodex dex page default](https://github.com/user-attachments/assets/bbb8508f-bb07-45ec-87eb-20aefa17e03a)
+
+This is where users are directed after login or by manually typing in the username in the url for the dex they want to view.
 
 Entering an invalid username will direct users to a 404 page with an error explaining that the username could not be found.
 
-By default it displays a grid of all Pokemon available in Pokemon GO ordered by their dex number and represented by a card containing an image of the Pokemon and the Pokemon's name below the image. The image will be silhouetted if the user has not caught this Pokemon yet.
+#### Pokemon List and Updating Statuses:
 
-The user will see two filter options above the grid:
+By default a list of all Pokemon available in Pokemon GO ordered by their dex number is displayed. Each entry includes the Pokemon's dex number, name, shiny status and lucky status. The statuses are represented with checkboxes. These checkboxes can be toggled by the owning user only. Toggling these checkboxes updates the entry in the database and, if successful, in the cache. A success message will display upon successful update. An error message will display if the update fails and the checkbox will revert to the original state.
 
-1. The first option will be a dropdown menu full of checkbox items: `caught`, `shiny`, `lucky`, `all`. To be thorough I'll explain each possible combination using the first letters of each item. A capital letter represents a checked item and a lower-cased letter represents an unchecked item (ex. `C` shows that `caught` is chekced and `c` shows that `caught` is unchecked).
+#### Filtering Pokemon List:
 
- - `CslA`: (default) Shows all Pokemon available in PoGo with the users uncaught Pokemon silhouetted.
- - `cslA`: Shows all Pokemon available in PoGo with the users _caught_ Pokemon silhouetted.
- - `CSlA`: Shows all Pokemon available in PoGO with the users uncaught shinies silhouetted.**
- - `cSlA`: Shows all Pokemon available in PoGo with the users _caught_ shinies silhouetted.**
- - `CSLA`: Shows all Pokemon available in PoGo with the users uncaught shiny-lucky Pokemon silhouetted.**
- - `cSLA`: Shows all Pokemon available in PoGo with the users _caught_ shiny-lucky Pokemon silhouetted.**
- - `CsLA`: Shows all Pokemon available in PoGo with the users uncaught luckies silhouetted.**
- - `csLA`: Shows all Pokemon available in PoGo with the users _caught_ luckies silhouetted.**
- - `Csla`: Shows only Pokemon that the user has caught.
- - `CSla`: Shows only shines that the user has caught.
- - `CsLa`: Shows only luckies that the user has caught.
- - `CSLa`: Shows only shiny-lucky Pokemon that the user has caught.
- - `cSla`: Shows only shines that the user has _not_ caught.**
- - `csLa`: Shows only luckies that the user has _not_ caught.**
- - `cSLa`: Shows only shiny-lucky Pokemon that the user has _not_ caught.**
- - `csla`: Shows only Pokemon that the user has _not_ caught.
- 
-** This MVP will not take note of Pokemon who don't have their shiny variant available yet in PoGo, nor will it take note of Pokemon which cannot be traded, such as mythical Pokemon, and therefore cannot be lucky.
+The second text box users see above the list of Pokemon (with the `filter` placeholder text) is used to filter the Pokemon list. This works in much the same way that filtering in the actual Pokemon GO app does, except there is much less meta tags here, especially in this MVP.
 
-Chosen filter options will display in the url (ex. `/dex/<username>?lucky=true`).
+Tags available:
+- `shiny`
+- `lucky`
+- `<pokemon dex number>` ex. `1` or `01` or even `0001` works
+- `<pokemon dex number range>` ex. `100-200` or `01-12` works
+- `<pokemon name>` ex. `char` will return any Pokemon whose name starts with `char`
 
-2. The second filter option will be a text input box allowing the user to search Pokemon by name, case-insensitive. Each keystroke will re-render the grid (not the Pokemon cards themselves though) based on Pokemon name prefixes that match the user input. If the Pokemon doesn't exist in the filtered list based on the first filter then it will not show up no matter what is typed in the text input. ex. If the user has decided to only show Pokemon that they have caught, and they have _not_ caught Pikachu, typing `pika` in the text input box will not display a Pikachu.
+These tags can be combined together with a comma (`,`) to represent `OR` or an ampersand (`&`) to represent `AND`. Each tag can also be prepended with an exclamation mark (`!`) to represent `NOT`.
 
-There will be a button in the top right that allows users to generate a search string that represents the current displayed list of Pokemon. This generated search string will be copied to the users clipboard. Generation of the string will happen entirely on the client.
+Here are a few examples:
+- `lucky`: show all Pokemon the user has a lucky of
+- `lucky&shiny`: show all Pokemon the user has a lucky _and_ a shiny of
+- `!shiny`: show all Pokemon the user has _no_ shiny of
+- `1-151&!lucky`: show which of the first 151 Pokemon the user has _no_ lucky of
+- `kanto&!lucky`: no Pokemon will show because `kanto` is not a recognized tag (yet)
 
-There will be a home button in the top left allowing the user to navigate to `/home`.
+The Pokemon list will re-render when the user hits enter.
 
----
-### `/dex/<username>/pokemon/<pokemon_name>`
-Clicking on a Pokemon card in the dex view will lead here. It displays a modal containing an image and details of the Pokemon. The image will _not_ be silhouetted, even if the user hasn't caught this Pokemon yet. The details include a description of the pokemon, notes about it's evolution(s), and the lucky variant status for the given user. The user can toggle the caught status and the lucky variant status on or off. After closing the modal by clicking anywhere outside the modal any changes will be reflected in the shown Pokemon list (as well as the database of course).
+#### Generating Search String
+
+Users will see a `Get Search String` button near the top right. This will generate a list of Pokemon by their dex number as defined by the current filter. If there is any text in the `prefix` text box, it will be prepended to the generated search string. This `prefix` text box is found above the `filter` text box. Here users can input any text they want prepended to their search string. They will want it to match the search syntax used by the Pokemon GO app. This makes it easy for the user to simply copy and paste the search string as is into the Pokemon GO app.
+
+![an example of a generated search string](https://github.com/user-attachments/assets/6003016f-b6a3-4ecc-89de-d686776cdc04)
+
+Once the user presses `Get Search String` a modal with the generated search string pops up with options to copy the string to the user's clipboard and to close the modal. Clicking outside the modal will also close the modal. The url `prefix` query parameter will also be updated when `Get Search String` is pressed.
+
+Generation of the string will happen entirely on the client.
+
+### Saved Searches Page
 
 ## Assets
 To reduce reliance on external services, all general Pokemon information will be manually entered into Firebase. The images of each Pokemon will be packaged with the app. In the future, a separate service will be used to make sure this list is kept up to date. That service is out of scope for this MVP.
