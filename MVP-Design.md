@@ -5,7 +5,7 @@
 **TL;DR**: I want to quickly generate a search string that represents a current list of lucky Pokemon I have obtained in Pokemon GO so my wife can use it to filter her Pokemon that are available for trade.
 
 ---
-My wife and I both play Pokemon GO daily. One of our goals is to obtain a lucky variant of each Pokemon (where possible). Lucky pokemon are obtained by chance when trading Pokemon; each trade normally has a 5% chance of being lucky. Our strategy is to collect and keep Pokemon that the other one of us does not have a lucky of yet. So if my wife already has a lucky Pikachu, I'm not going to trade her Pikachus anymore. I can just transfer those Pikachus to free up some Pokemon storage.
+My wife and I both play Pokemon GO daily. One of our goals is to obtain a lucky variant of each Pokemon (where possible). Lucky pokemon are obtained by chance when trading Pokemon; each trade normally has a 5% chance of being lucky. Our strategy is to collect and keep Pokemon of which the other of us needs a lucky. So if my wife already has a lucky Pikachu, I'm not going to trade her Pikachus anymore. I can just transfer those Pikachus to free up some Pokemon storage.
 
 Pokemon GO does provide a dex that tracks lucky Pokemon, but when it comes to filtering the Pokemon that I have for trade it is not very practical to consult this dex on my wife's phone to determine which Pokemon I can transfer. So I maintain search strings for each of us that represents a current list of lucky Pokemon that we have. After marking recently caught Pokemon as trade, they will show up in this list indicating which Pokemon my wife already has a lucky of. I can safely transfer them.
 
@@ -105,7 +105,7 @@ The Pokemon list will re-render and the url query parameters will be updated whe
 
 #### Generating Search String:
 
-Users will see a `Get Search String` button near the top right. This will generate a list of Pokemon by their dex number as defined by the current filter. If there is any text in the `prefix` text box, it will be prepended to the generated search string. This `prefix` text box is found above the `filter` text box. Here users can input any text they want prepended to their search string. They will want it to match the search syntax used by the Pokemon GO app. This makes it easy for the user to simply copy and paste the search string as is into the Pokemon GO app.
+Users will see a `Get Search String` button near the top right. This will generate a list of Pokemon referenced by their dex number as defined by the current filter. If there is any text in the `prefix` text box, it will be prepended to the generated search string. This `prefix` text box is found above the `filter` text box. Here users can input any text they want prepended to their search string. They will want it to match the search syntax used by the Pokemon GO app. This makes it easy for the user to simply copy and paste the search string as is into the Pokemon GO app.
 
 ![an example of a generated search string](https://github.com/user-attachments/assets/6003016f-b6a3-4ecc-89de-d686776cdc04)
 
@@ -147,7 +147,7 @@ Clicking on any listed search will bring up an edit form inside a modal allowing
 - prefix text
 - filter text
 
-The user will have options to save the edits (checkmark), execute the search (magnifying glass), or delete the search (trash bin). The user can also forfeit changes by closing the modal with the `X` button on the top right of the modal or by clicking outside the modal. Saving the search (if there are actual changes) moves the search to the end of the list since they are ordered by update time.
+The user will have options to save the edits (checkmark), execute the search (magnifying glass), or delete the search (trash bin). The user can also forfeit changes by closing the modal with the `X` button on the top right of the modal or by clicking outside the modal. Saving the search closes the modal and (if there are actual changes) moves the search to the end of the list since they are ordered by update time.
 
 #### Deleting a Search:
 
