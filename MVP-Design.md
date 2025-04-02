@@ -65,8 +65,8 @@ I'm deploying this app on Vercel because they have a free tier available (Hobby 
 
 ![pogodexlogin page](https://github.com/user-attachments/assets/52d7b28c-cd2b-40ec-b76c-1d02783436fa)
 
-This is where users are directed if they are not logged in. They can login with a email and password or choose to create an account.
-I haven't looked too far into Firebase auth, but I think it will provide it's own page for login and signup. If not, I'll build a simple one like the picture above.
+This is where users are directed if they are not logged in. They can login with their email and password or choose to create an account.
+I haven't looked too far into Firebase auth, but I think it will provide it's own page for login and signup. If not, I'll build a simple one like the picture above. Users will have an option to receive a password-reset email in case they forget their password.
 
 ---
 ### Dex Page
@@ -132,6 +132,10 @@ This is where users are directed when clicking the star icon at the right of the
 
 Simply clicking on the magnifying glass of any listed search will direct the user to the dex of the specified user with the `prefix` and `filter` text boxes already filled. From there the user can click on the `Get Search String` to get a search string that includes the current statuses of the target user's Pokemon.
 
+#### Adding a Search:
+
+Clicking on the `plus` button atop of the list of searches will bring up an add form inside a modal allowing the user create a saved search. The user will not be able to execute the search until after it is saved.
+
 #### Editing a Search:
 
 ![example saved search edit form](https://github.com/user-attachments/assets/e746811f-6042-47f7-b8a8-3f1e3fabcb1e)
@@ -145,9 +149,9 @@ Clicking on any listed search will bring up an edit form inside a modal allowing
 
 The user will have options to save the edits (checkmark), execute the search (magnifying glass), or delete the search (trash bin). The user can also forfeit changes by closing the modal with the `X` button on the top right of the modal or by clicking outside the modal. Saving the search (if there are actual changes) moves the search to the end of the list since they are ordered by update time.
 
-#### Adding a New Search Via The Saved Searches Page
+#### Deleting a Search:
 
-Clicking on the `plus` button atop of the list of searches will bring up an add form inside a modal allowing the user create a saved search. The user will not be able to execute the search until after it is saved.
+Users can delete a search via the edit form but a pop up message will ask them to confirm deletion. Once a search is deleted it cannot be recovered.
 
 ## General Pokemon Info
 To reduce reliance on external services, all general non-user specific Pokemon information will be entered into Firebase via a script. In the future, a separate service will be used to make sure this list is kept up to date. That service is out of scope for this MVP.
